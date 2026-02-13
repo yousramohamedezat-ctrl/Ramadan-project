@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ramadan Mubarak</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(#020024,#090979,#000);
+    overflow:hidden;
+    font-family:cursive;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* الكونتينر */
+.container{
+    text-align:center;
+}
+
+/* الهلال */
+.moon{
+    width:110px;
+    height:110px;
+    background:gold;
+    border-radius:50%;
+    margin:auto;
+    position:relative;
+    animation:moonGlow 3s infinite alternate;
+}
+
+.moon::after{
+    content:"";
+    position:absolute;
+    width:110px;
+    height:110px;
+    background:#020024;
+    border-radius:50%;
+    left:35px;
+}
+
+@keyframes moonGlow{
+    from{ box-shadow:0 0 10px gold;}
+    to{ box-shadow:0 0 40px gold;}
+}
+
+/* سلسلة الفانوس */
+.chain{
+    width:3px;
+    height:60px;
+    background:white;
+    margin:auto;
+}
+
+/* الفانوس الرمضاني */
+.lantern{
+    width:90px;
+    height:140px;
+    position:relative;
+    margin:auto;
+    animation:swing 2s infinite alternate ease-in-out;
+}
+
+/* جسم الفانوس */
+.lantern-body{
+    width:90px;
+    height:100px;
+    background:gold;
+    clip-path:polygon(20% 0%,80% 0%,100% 30%,80% 100%,20% 100%,0% 30%);
+    position:absolute;
+    top:20px;
+    animation:light 2s infinite alternate;
+}
+
+/* زجاج الفانوس */
+.glass{
+    width:40px;
+    height:60px;
+    background:rgba(255,255,255,0.5);
+    position:absolute;
+    top:40px;
+    left:25px;
+    border-radius:10px;
+}
+
+/* رأس الفانوس */
+.top{
+    width:50px;
+    height:20px;
+    background:gold;
+    position:absolute;
+    left:20px;
+    border-radius:10px 10px 0 0;
+}
+
+/* قاعدة الفانوس */
+.bottom{
+    width:50px;
+    height:15px;
+    background:gold;
+    position:absolute;
+    bottom:0;
+    left:20px;
+    border-radius:0 0 10px 10px;
+}
+
+/* حركة الفانوس */
+@keyframes swing{
+    from{ transform:rotate(-6deg); }
+    to{ transform:rotate(6deg); }
+}
+
+/* إضاءة الفانوس */
+@keyframes light{
+    from{ box-shadow:0 0 10px gold; }
+    to{ box-shadow:0 0 50px gold; }
+}
+
+/* النص */
+.text{
+    font-size:45px;
+    color:gold;
+    opacity:0;
+    animation:fadeIn 2s forwards 1s, typing 3s steps(30,end) forwards 1s;
+    white-space:nowrap;
+    overflow:hidden;
+    border-right:3px solid gold;
+    width:0;
+}
+
+@keyframes fadeIn{
+    to{ opacity:1 }
+}
+
+@keyframes typing{
+    from{ width:0 }
+    to{ width:100% }
+}
+
+/* النجوم */
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{ opacity:0.2 }
+    to{ opacity:1 }
+}
+
+/* ألعاب نارية */
+.fire{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:orange;
+    border-radius:50%;
+    animation:explode 1s forwards;
+}
+
+@keyframes explode{
+    to{
+        transform:translate(var(--x),var(--y));
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="moon"></div>
+<div class="chain"></div>
+
+<div class="lantern">
+    <div class="top"></div>
+    <div class="lantern-body"></div>
+    <div class="glass"></div>
+    <div class="bottom"></div>
+</div>
+
+<h1 class="text">Ramadan Mubarak My Dear 💗</h1>
+
+</div>
+
+<script>
+
+/* النجوم */
+for(let i=0;i<80;i++){
+    let star=document.createElement("div");
+    star.classList.add("star");
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+    document.body.appendChild(star);
+}
+
+/* ألعاب نارية */
+function firework(){
+    let x=Math.random()*window.innerWidth;
+    let y=Math.random()*window.innerHeight;
+
+    for(let i=0;i<30;i++){
+        let fire=document.createElement("div");
+        fire.classList.add("fire");
+
+        fire.style.left=x+"px";
+        fire.style.top=y+"px";
+
+        fire.style.setProperty("--x",(Math.random()*200-100)+"px");
+        fire.style.setProperty("--y",(Math.random()*200-100)+"px");
+
+        document.body.appendChild(fire);
+
+        setTimeout(()=>fire.remove(),1000);
+    }
+}
+
+setInterval(firework,2000);
+
+</script>
+
+</body>
+</html>
